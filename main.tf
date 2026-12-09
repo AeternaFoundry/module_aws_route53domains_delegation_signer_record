@@ -11,5 +11,13 @@ resource "aws_route53domains_delegation_signer_record" "route53domains_delegatio
       public_key = signing_attributes.value.public_key
     }
   }
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+    }
+  }
 }
 

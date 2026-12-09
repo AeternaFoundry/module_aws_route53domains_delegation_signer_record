@@ -8,6 +8,9 @@ Optional:
         - algorithm (required)
         - flags (required)
         - public_key (required)
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
 EOT
 
   type = map(object({
@@ -17,6 +20,10 @@ EOT
       flags      = number
       public_key = string
     })))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+    }))
   }))
 }
 
